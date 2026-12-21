@@ -239,9 +239,12 @@ export async function saveConfigText(
     configFilePath = resolveConfigPath(),
 ): Promise<ServerConfig> {
     const validated = validateConfigText(content, configFilePath);
+    const serialized = stringifyConfigDsl(validated);
     const temporaryPath = `${configFilePath}.tmp`;
-    await writeFile(temporaryPath, content.trimEnd() + "\n", "utf8");
+
+    await writeFile(temporaryPath, serialized, "utf8");
     await rename(temporaryPath, configFilePath);
+
     return validated;
 }
 
