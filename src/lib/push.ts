@@ -1,7 +1,10 @@
-import webpush from "web-push";
+import { createRequire } from "node:module";
 
 import { env } from "./env.js";
 import { prisma } from "./auth.js";
+
+const require = createRequire(import.meta.url);
+const webpush = require("web-push") as typeof import("web-push");
 
 export interface PushPayload {
     title: string;
