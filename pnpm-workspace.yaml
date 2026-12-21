@@ -14,6 +14,8 @@ overrides:
     mysql2: "3.24.6"
     "minimatch@10.2.6": "11.0.8"
     "get-uri@8.0.1>basic-ftp": "6.2.6"
+    effect@<=3.22.0: ^3.22.1
+    minimatch@>=11.0.6 <=11.0.9: ^11.0.10
 
 permissions:
   dotenv:
