@@ -46,7 +46,7 @@ export function TagAutocomplete({
     helperText = "Tags appear as chips inside the field. Press Enter or comma to add a tag.",
 }: {
     value: string;
-    onChange: (value: string) => void;
+    onChange: (_value: string) => void;
     helperText?: string;
 }) {
     const [inputValue, setInputValue] = useState("");
@@ -175,7 +175,7 @@ export function SearchAutocomplete({
     fullWidth = false,
 }: {
     value: string;
-    onChange: (value: string) => void;
+    onChange: (_value: string) => void;
     onSubmit: () => void;
     fullWidth?: boolean;
 }) {

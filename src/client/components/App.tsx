@@ -10,15 +10,15 @@ export type Language = "en" | "ja";
 type ColorModeContextValue = {
     mode: ColorMode;
     preference: ColorModePreference;
-    setPreference: (preference: ColorModePreference) => void;
+    setPreference: (_preference: ColorModePreference) => void;
     toggle: () => void;
 };
-type LanguageContextValue = { language: Language; setLanguage: (language: Language) => void };
+type LanguageContextValue = { language: Language; setLanguage: (_language: Language) => void };
 type ThemeSettingsContextValue = {
     settings: ThemeSettings;
-    setAnimations: (enabled: boolean) => void;
-    setRipple: (enabled: boolean) => void;
-    setAccentColor: (color: AccentColor) => void;
+    setAnimations: (_enabled: boolean) => void;
+    setRipple: (_enabled: boolean) => void;
+    setAccentColor: (_color: AccentColor) => void;
 };
 
 export const ColorModeContext = createContext<ColorModeContextValue | null>(null);

@@ -28,7 +28,7 @@ interface UploadedFile {
     originalName?: string | null;
 }
 
-function uploadSingle(file: File, onProgress: (progress: number) => void): Promise<UploadedFile> {
+function uploadSingle(file: File, onProgress: (_progress: number) => void): Promise<UploadedFile> {
     return new Promise((resolve, reject) => {
         const xhr = new XMLHttpRequest();
         xhr.open("POST", apiUrl("/v1/uploads"));
@@ -149,6 +149,7 @@ export function UploadBox() {
                         : "the server returned an unknown error.";
                 throw new Error(
                     `Failed to create draft posts from ${uploaded.length} uploaded files: ${reason}`,
+                    { cause: cause },
                 );
             }
             location.href = "/dashboard/posts/";

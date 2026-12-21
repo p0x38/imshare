@@ -101,7 +101,7 @@ function PermissionEditor({
     onChange,
 }: {
     value: Permissions;
-    onChange: (value: Permissions) => void;
+    onChange: (_value: Permissions) => void;
 }) {
     const { t } = useTranslation(["account", "common"]);
 
@@ -166,8 +166,8 @@ function ExpirySelector({
 }: {
     value: Expiry;
     custom: string;
-    onChange: (value: Expiry) => void;
-    onCustomChange: (value: string) => void;
+    onChange: (_value: Expiry) => void;
+    onCustomChange: (_value: string) => void;
 }) {
     const { t } = useTranslation(["account", "common"]);
 

@@ -63,7 +63,7 @@ export function SeasonalEventSettings({ onSave }: SeasonalEventSettingsProps) {
 
     const updateEvent = (
         id: SeasonalEventId,
-        update: (event: SeasonalEventConfig) => SeasonalEventConfig,
+        update: (_event: SeasonalEventConfig) => SeasonalEventConfig,
     ) => {
         persist(configs.map((event) => (event.id === id ? update(event) : event)));
     };

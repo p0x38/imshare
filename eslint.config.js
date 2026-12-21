@@ -10,20 +10,31 @@ export default [
             "uploads/**",
             "public/**",
             ".history/**",
-            "**/*.ts",
+            "**/*.d.ts",
         ],
     },
     eslint.configs.recommended,
-    {
-        files: ["src/client/**/*.tsx"],
-        languageOptions: {
-            parser: tseslint.parser,
-        },
-        rules: { "no-undef": "off" },
-    },
     i18next.configs["flat/recommended"],
     {
         files: ["src/client/**/*.{ts,tsx}"],
-        rules: { "i18next/no-literal-string": ["error", { mode: "jsx-text-only" }] },
+        languageOptions: {
+            parser: tseslint.parser,
+        },
+        plugins: {
+            "@typescript-eslint": tseslint.plugin,
+        },
+        rules: {
+            "no-undef": "off",
+            "no-unused-vars": "off",
+            "@typescript-eslint/no-unused-vars": [
+                "error",
+                {
+                    argsIgnorePattern: "^_",
+                    varsIgnorePattern: "^_",
+                    caughtErrorsIgnorePattern: "^_",
+                },
+            ],
+            "i18next/no-literal-string": ["error", { mode: "jsx-text-only" }],
+        },
     },
 ];

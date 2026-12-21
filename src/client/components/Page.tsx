@@ -31,7 +31,7 @@ export function Page({
         if (title) document.title = title;
     }, [title]);
 
-    const isAccountAuthPage =
+    const _isAccountAuthPage =
         location.pathname === "/account/login" ||
         location.pathname === "/account/register" ||
         location.pathname === "/account/login/" ||

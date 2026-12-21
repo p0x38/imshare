@@ -496,7 +496,7 @@ function CommentItem({
 }) {
     const [busy, setBusy] = useState(false);
     const ownComment = currentUser?.id === comment.author?.id;
-    const reducedMotion = useReducedMotion();
+    const _reducedMotion = useReducedMotion();
     const authorName = comment.author?.name || comment.author?.username || "Unknown author";
 
     const run = async (callback: () => Promise<unknown>) => {

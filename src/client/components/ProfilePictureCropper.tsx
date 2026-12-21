@@ -90,7 +90,7 @@ export function ProfilePictureCropper({
 }: {
     file: File;
     onCancel: () => void;
-    onConfirm: (blob: Blob) => void | Promise<void>;
+    onConfirm: (_blob: Blob) => void | Promise<void>;
     showCircle?: boolean;
     actionLabel?: string;
 }) {

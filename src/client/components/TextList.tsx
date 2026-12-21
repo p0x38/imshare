@@ -15,10 +15,10 @@ function TextCard({
     onToggle,
 }: {
     text: Post;
-    hrefForText: (text: Post) => string;
+    hrefForText: (_text: Post) => string;
     selectable?: boolean;
     selected?: boolean;
-    onToggle?: (postId: string) => void;
+    onToggle?: (_postId: string) => void;
 }) {
     const author = text.author?.name || text.authorName || "Unknown user";
     const handle = text.author?.handle ? `@${text.author.handle}` : "";
@@ -198,10 +198,10 @@ export function TextList({
     onToggle,
 }: {
     texts: Post[];
-    hrefForText?: (text: Post) => string;
+    hrefForText?: (_text: Post) => string;
     selectable?: boolean;
     selectedIds?: string[];
-    onToggle?: (postId: string) => void;
+    onToggle?: (_postId: string) => void;
 }) {
     const visibleTexts = texts.filter((text) => text.contentType === "text");
     if (!visibleTexts.length) return null;

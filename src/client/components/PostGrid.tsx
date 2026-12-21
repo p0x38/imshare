@@ -40,7 +40,7 @@ const densitySettings: Record<
 
 export function usePostGridDensity(
     storageKey = DENSITY_KEY,
-): [PostGridDensity, (value: PostGridDensity) => void] {
+): [PostGridDensity, (_value: PostGridDensity) => void] {
     const [density, setDensity] = useState<PostGridDensity>(() => {
         const value = localStorage.getItem(storageKey);
         return value === "compact" || value === "spacious" ? value : "comfortable";

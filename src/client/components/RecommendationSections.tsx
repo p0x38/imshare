@@ -47,7 +47,7 @@ export function RecommendationSections({
     const [related, setRelated] = useState<Post[]>([]);
     const [recommended, setRecommended] = useState<Post[]>([]);
     const [trending, setTrending] = useState<Post[]>([]);
-    const [sharedDensity, setSharedDensity] = usePostGridDensity(storageKey);
+    const [sharedDensity, _setSharedDensity] = usePostGridDensity(storageKey);
     const density = densityProp ?? sharedDensity;
     const limit = postGridPostLimits[density];
     const [error, setError] = useState("");

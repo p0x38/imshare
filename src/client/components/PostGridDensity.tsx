@@ -31,7 +31,7 @@ function readDensity(storageKey: string): PostGridDensity {
 
 export function usePostGridDensity(storageKey = POST_GRID_DENSITY_STORAGE_KEY): {
     density: PostGridDensity;
-    setDensity: (density: PostGridDensity) => void;
+    setDensity: (_density: PostGridDensity) => void;
 } {
     const [density, setDensityState] = useState<PostGridDensity>(() => readDensity(storageKey));
 
@@ -64,7 +64,7 @@ export function PostGridDensityControl({
     onChange,
 }: {
     density: PostGridDensity;
-    onChange: (density: PostGridDensity) => void;
+    onChange: (_density: PostGridDensity) => void;
 }) {
     const { t } = useTranslation(["posts"]);
 
