@@ -115,7 +115,7 @@
         "@opentelemetry/sdk-trace": "3.0.0",
         "@prisma/adapter-better-sqlite3": "7.10.1",
         "@prisma/adapter-pg": "7.10.0",
-        "@prisma/client": "7.10.0",
+        "@prisma/client": "7.10.1",
         "@tiptap/pm": "^3.34.0",
         "@tiptap/react": "^3.34.0",
         "@tiptap/starter-kit": "^3.34.0",
