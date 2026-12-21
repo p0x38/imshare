@@ -55,5 +55,23 @@
         "uploadingCount": "Uploading {{current}}/{{total}} images…",
         "visibility": "Visibility",
         "uploadSuccess": "Image uploaded. Finish the post details below."
+    },
+    "textEditor": {
+        "permalink": "Permalink",
+        "urlPattern": "URL pattern",
+        "postId": "Post ID",
+        "internalPostId": "Internal Post ID",
+        "customPostId": "Custom Post ID"
+    },
+    "contentEditor": {
+        "contentFormat": "Content format",
+        "write": "Write",
+        "split": "Split",
+        "preview": "Preview",
+        "heading": "Heading",
+        "headingLevel": "Heading {{level}}",
+        "nothingToPreview": "Nothing to preview yet.",
+        "linkSettings": "Link settings",
+        "insertLink": "Insert link"
     }
 }

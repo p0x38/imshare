@@ -65,7 +65,10 @@
         "save": "設定を保存",
         "saving": "保存中…",
         "loadError": "アカウント設定を読み込めませんでした。",
-        "saveError": "アカウント設定を保存できませんでした。"
+        "saveError": "アカウント設定を保存できませんでした。",
+        "apiTokenExpiration": "トークンの有効期間",
+        "apiTokenExpirationDate": "トークンの失効日時",
+        "apiTokenResource": "トークンのリソース"
     },
     "accountUi": {
         "preferences": "設定",
@@ -101,5 +104,15 @@
         "recommendationInterests": "おすすめ",
         "recommendationInterestsHelp": "おすすめに反映するタグやカテゴリを選択します。",
         "interestedCategories": "興味のあるカテゴリ"
+    },
+    "twoFactor": {
+        "title": "二要素認証",
+        "description": "認証アプリに表示された6桁のコードを入力してください。アプリにアクセスできない場合はリカバリーコードを使用してください。",
+        "recoveryCode": "リカバリーコード",
+        "authenticatorCode": "認証アプリのコード",
+        "verifying": "確認中…",
+        "verify": "確認",
+        "useAuthenticatorCode": "認証アプリのコードを使用",
+        "useRecoveryCode": "リカバリーコードを使用"
     }
 }

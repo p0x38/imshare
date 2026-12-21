@@ -1,0 +1,17 @@
+{
+  "profile": {
+    "followRequested": "",
+    "followUpdateFailed": "",
+    "followUser": "",
+    "followingUser": "",
+    "loading": "",
+    "noPostResult": "",
+    "noProfileDescription": "",
+    "uncaughtException": ""
+  },
+  "relationshipList": {
+    "loading": "",
+    "noResult": "",
+    "uncaughtException": ""
+  }
+}

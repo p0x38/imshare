@@ -57,5 +57,15 @@
         "likes": "Likes",
         "favorites": "Favorites",
         "saves": "Saves"
+    },
+    "textUi": {
+        "title": "Texts",
+        "backToTexts": "Back to texts",
+        "loadingText": "Loading text…",
+        "share": "Share",
+        "reply": "Reply",
+        "replying": "Replying…",
+        "empty": "No texts yet.",
+        "page": "Page {{page}} / {{totalPages}}"
     }
 }

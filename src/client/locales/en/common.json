@@ -21,6 +21,38 @@
         "image": "image",
         "images": "images"
     },
+    "apiTokenResourceType": {
+        "posts": "Posts",
+        "uploads": "Uploads",
+        "users": "Users",
+        "comments": "Comments",
+        "tags": "Tags",
+        "categories": "Categories",
+        "notifications": "Notifications",
+        "me": "My data",
+        "account": "Account",
+        "admin": "Admin",
+        "emojis": "Emojis",
+        "reactions": "Reactions",
+        "follows": "Follows",
+        "search": "Search",
+        "recommendations": "Recommendations",
+        "permalinks": "Permalinks",
+        "texts": "Texts",
+        "all": "All resources (*)"
+    },
+    "apiTokenScopeAction": {
+        "read": "Read",
+        "write": "Write",
+        "delete": "Delete"
+    },
+    "apiTokenExpiryType": {
+        "never": "Never",
+        "7days": "7 days",
+        "30days": "30 days",
+        "90days": "90 days",
+        "custom": "Custom date"
+    },
     "profileTabSection": {
         "followers": "Followers {{followers}}",
         "following": "Following {{following}}",

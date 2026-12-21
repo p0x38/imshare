@@ -14,6 +14,7 @@ import ChatBubbleOutlineIcon from "@mui/icons-material/ChatBubbleOutline";
 import FavoriteBorderIcon from "@mui/icons-material/FavoriteBorder";
 import ShareOutlinedIcon from "@mui/icons-material/ShareOutlined";
 import { useCallback, useEffect, useState } from "react";
+import { useTranslation } from "react-i18next";
 import { createRoot } from "react-dom/client";
 import { App } from "../components/App";
 import { Page } from "../components/Page";
@@ -268,6 +269,7 @@ function TextCard({ text }: { text: Post }) {
 }
 
 function TextsPage() {
+    const { t } = useTranslation(["posts", "common"]);
     const params = new URLSearchParams(location.search);
     const [query, setQuery] = useState(params.get("search") || "");
     const [page, setPage] = useState(Number(params.get("page")) || 1);
@@ -297,7 +299,7 @@ function TextsPage() {
         <Page maxWidth="sm">
             <Stack spacing={2}>
                 <Typography variant="h4" component="h1">
-                    Texts
+                    {t("textUi.title")}
                 </Typography>
                 <TextComposer
                     onCreated={() => {
@@ -331,23 +333,23 @@ function TextsPage() {
                         ))}
                     </Stack>
                 ) : (
-                    <Typography color="text.secondary">No texts yet.</Typography>
+                    <Typography color="text.secondary">{t("textUi.empty")}</Typography>
                 )}
                 <Stack direction="row" justifyContent="space-between" alignItems="center">
                     <Button
                         disabled={page <= 1}
                         onClick={() => setPage((value) => Math.max(1, value - 1))}
                     >
-                        Previous
+                        {t("common:common.previous")}
                     </Button>
                     <Typography color="text.secondary">
-                        Page {page} / {totalPages}
+                        {t("textUi.page", { page, totalPages })}
                     </Typography>
                     <Button
                         disabled={page >= totalPages}
                         onClick={() => setPage((value) => Math.min(totalPages, value + 1))}
                     >
-                        Next
+                        {t("common:common.next")}
                     </Button>
                 </Stack>
             </Stack>

@@ -42,6 +42,36 @@
         "createdDrafts": "{{count}} 件の下書きを作成しました。",
         "deleteConfirm": "この投稿を完全に削除しますか？この操作は元に戻せません。",
         "deleteError": "投稿を削除できませんでした。",
-        "saveError": "投稿を保存できませんでした。"
+        "saveError": "投稿を保存できませんでした。",
+        "chooseThumbnail": "サムネイルを選択",
+        "contentWarningType": "コンテンツ警告のタイプ",
+        "cropThumbnail": "サムネイルをトリミング",
+        "dropImageAbove": "上のボックスを使って画像を追加してください。",
+        "keepEditingModeAfterSave": "保存した後も編集モードを維持する",
+        "noCategory": "なし",
+        "removeThumbnail": "サムネイルを削除する",
+        "replaceThumbnail": "サムネイルを置き換える",
+        "squareImage": "プロフィール写真に使用されるものと同じ、4点指定の1:1トリミング枠。",
+        "submitNewPost": "投稿を作成する",
+        "uploadSuccess": "画像のアップロードが完了しました。",
+        "useThisThumbnail": "このサムネイルを使用する"
+    },
+    "textEditor": {
+        "permalink": "パーマリンク",
+        "urlPattern": "URLパターン",
+        "postId": "投稿ID",
+        "internalPostId": "内部投稿ID",
+        "customPostId": "カスタム投稿ID"
+    },
+    "contentEditor": {
+        "contentFormat": "コンテンツ形式",
+        "write": "編集",
+        "split": "分割",
+        "preview": "プレビュー",
+        "heading": "見出し",
+        "headingLevel": "見出し {{level}}",
+        "nothingToPreview": "プレビューはまだありません。",
+        "linkSettings": "リンク設定",
+        "insertLink": "リンクを挿入"
     }
 }

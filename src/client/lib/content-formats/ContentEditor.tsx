@@ -30,6 +30,7 @@ import FormatListNumberedIcon from "@mui/icons-material/FormatListNumbered";
 import FormatQuoteIcon from "@mui/icons-material/FormatQuote";
 import ChecklistIcon from "@mui/icons-material/Checklist";
 import TableChartIcon from "@mui/icons-material/TableChart";
+import { useTranslation } from "react-i18next";
 import { useDeferredValue, useId, useRef, useState } from "react";
 import type { KeyboardEvent } from "react";
 import { ContentRenderer } from "./ContentRenderer";
@@ -143,6 +144,7 @@ export function ContentEditor({
     maxLength,
     defaultMode = "split",
 }: ContentEditorProps) {
+    const { t } = useTranslation(["editor", "common"]);
     const id = useId();
     const inputRef = useRef<HTMLTextAreaElement | null>(null);
     const [mode, setMode] = useState<EditorMode>(defaultMode);
@@ -416,7 +418,7 @@ export function ContentEditor({
             >
                 {showFormatSelector ? (
                     <FormControl size="small" sx={{ minWidth: 180 }}>
-                        <InputLabel id={formatLabelId}>Content format</InputLabel>
+                        <InputLabel id={formatLabelId}>{t("contentEditor.contentFormat")}</InputLabel>
                         <Select
                             labelId={formatLabelId}
                             value={format}
@@ -447,9 +449,9 @@ export function ContentEditor({
                     }}
                     aria-label={`${label} editor view`}
                 >
-                    <ToggleButton value="write">Write</ToggleButton>
-                    <ToggleButton value="split">Split</ToggleButton>
-                    <ToggleButton value="preview">Preview</ToggleButton>
+                    <ToggleButton value="write">{t("contentEditor.write")}</ToggleButton>
+                    <ToggleButton value="split">{t("contentEditor.split")}</ToggleButton>
+                    <ToggleButton value="preview">{t("contentEditor.preview")}</ToggleButton>
                 </ToggleButtonGroup>
             </Stack>
 
@@ -467,7 +469,7 @@ export function ContentEditor({
                     }}
                 >
                     <FormControl size="small" sx={{ minWidth: 140 }}>
-                        <InputLabel id={headingLabelId}>Heading</InputLabel>
+                        <InputLabel id={headingLabelId}>{t("contentEditor.heading")}</InputLabel>
                         <Select
                             labelId={headingLabelId}
                             value={String(headingLevel)}
@@ -485,7 +487,7 @@ export function ContentEditor({
                                     value={String(level)}
                                     disabled={!capabilities.headingLevels.includes(level)}
                                 >
-                                    Heading {level}
+                                    {t("contentEditor.headingLevel", { level })}
                                 </MenuItem>
                             ))}
                         </Select>
@@ -577,12 +579,14 @@ export function ContentEditor({
                             color="text.secondary"
                             sx={{ display: "block", mb: 1 }}
                         >
-                            Preview
+                            {t("contentEditor.preview")}
                         </Typography>
                         {previewContent.trim() ? (
                             <ContentRenderer content={previewContent} format={format} />
                         ) : (
-                            <Typography color="text.secondary">Nothing to preview yet.</Typography>
+                            <Typography color="text.secondary">
+                                {t("contentEditor.nothingToPreview")}
+                            </Typography>
                         )}
                     </Paper>
                 ) : null}
@@ -594,7 +598,7 @@ export function ContentEditor({
                 fullWidth
                 maxWidth="sm"
             >
-                <DialogTitle>Link settings</DialogTitle>
+                <DialogTitle>{t("contentEditor.linkSettings")}</DialogTitle>
                 <DialogContent>
                     <Stack spacing={2} sx={{ pt: 1 }}>
                         <TextField
@@ -645,9 +649,11 @@ export function ContentEditor({
                     </Stack>
                 </DialogContent>
                 <DialogActions>
-                    <Button onClick={() => setLinkDialogOpen(false)}>Cancel</Button>
+                    <Button onClick={() => setLinkDialogOpen(false)}>
+                        {t("common:common.cancel")}
+                    </Button>
                     <Button onClick={insertLink} variant="contained">
-                        Insert link
+                        {t("contentEditor.insertLink")}
                     </Button>
                 </DialogActions>
             </Dialog>

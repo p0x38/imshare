@@ -65,7 +65,10 @@
         "save": "Save preferences",
         "saving": "Saving…",
         "loadError": "Unable to load account preferences.",
-        "saveError": "Unable to save account preferences."
+        "saveError": "Unable to save account preferences.",
+        "apiTokenResource": "Resource",
+        "apiTokenExpiration": "Expiration",
+        "apiTokenExpirationDate": "Expiration date"
     },
     "accountUi": {
         "preferences": "Preferences",
@@ -101,5 +104,15 @@
         "recommendationInterests": "Recommendations",
         "recommendationInterestsHelp": "Choose topics and categories that should influence your recommendations.",
         "interestedCategories": "Recommendation topics"
+    },
+    "twoFactor": {
+        "title": "Two-factor authentication",
+        "description": "Enter the six-digit code from your authenticator app, or use a recovery code if you cannot access it.",
+        "recoveryCode": "Recovery code",
+        "authenticatorCode": "Authenticator code",
+        "verifying": "Verifying…",
+        "verify": "Verify",
+        "useAuthenticatorCode": "Use authenticator code",
+        "useRecoveryCode": "Use recovery code"
     }
 }

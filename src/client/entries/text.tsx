@@ -11,6 +11,7 @@ import {
     Typography,
 } from "@mui/material";
 import { useEffect, useState } from "react";
+import { useTranslation } from "react-i18next";
 import ChatBubbleOutlineIcon from "@mui/icons-material/ChatBubbleOutline";
 import ShareOutlinedIcon from "@mui/icons-material/ShareOutlined";
 import { createRoot } from "react-dom/client";
@@ -21,6 +22,7 @@ import type { Post } from "../lib/types";
 import { ContentRenderer } from "../lib/content-formats/ContentRenderer";
 
 function TextPage() {
+    const { t } = useTranslation(["posts", "common"]);
     const textId = location.pathname.split("/").filter(Boolean).at(-1) || "";
     const [text, setText] = useState<Post | null>(null);
     const [error, setError] = useState("");
@@ -42,14 +44,14 @@ function TextPage() {
             <Page maxWidth="md">
                 <Alert severity="error">{error}</Alert>
                 <Button component="a" href="/texts/" sx={{ mt: 2 }}>
-                    Back to texts
+                    {t("textUi.backToTexts")}
                 </Button>
             </Page>
         );
     if (!text)
         return (
             <Page maxWidth="md">
-                <Typography color="text.secondary">Loading text…</Typography>
+                <Typography color="text.secondary">{t("textUi.loadingText")}</Typography>
             </Page>
         );
     const share = async () => {
@@ -125,19 +127,19 @@ function TextPage() {
                                     startIcon={<ShareOutlinedIcon />}
                                     onClick={() => void share()}
                                 >
-                                    Share
+                                    {t("textUi.share")}
                                 </Button>
                                 <Button
                                     startIcon={<ChatBubbleOutlineIcon />}
                                     onClick={() => document.getElementById("reply-box")?.focus()}
                                 >
-                                    Reply
+                                    {t("textUi.reply")}
                                 </Button>
                             </Stack>
                             <Stack id="replies" spacing={1}>
                                 <TextField
                                     id="reply-box"
-                                    label="Reply"
+                                    label={t("textUi.reply")}
                                     value={reply}
                                     onChange={(event) => setReply(event.target.value)}
                                     multiline
@@ -152,7 +154,7 @@ function TextPage() {
                                     disabled={!reply.trim() || replying}
                                     sx={{ alignSelf: "flex-end" }}
                                 >
-                                    {replying ? "Replying…" : "Reply"}
+                                    {replying ? t("textUi.replying") : t("textUi.reply")}
                                 </Button>
                             </Stack>
                             {text.tags?.length ? (
@@ -176,7 +178,7 @@ function TextPage() {
                     </CardContent>
                 </Card>
                 <Button component="a" href="/texts/">
-                    Back to texts
+                    {t("textUi.backToTexts")}
                 </Button>
             </Stack>
         </Page>

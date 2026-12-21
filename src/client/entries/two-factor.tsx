@@ -1,11 +1,13 @@
 import { Alert, Button, Card, CardContent, Stack, TextField, Typography } from "@mui/material";
 import { useState } from "react";
+import { useTranslation } from "react-i18next";
 import { createRoot } from "react-dom/client";
 import { App } from "../components/App";
 import { Page } from "../components/Page";
 import { authClient } from "../lib/auth-client";
 
 function TwoFactorPage() {
+    const { t } = useTranslation("account");
     const [code, setCode] = useState("");
     const [error, setError] = useState("");
     const [loading, setLoading] = useState(false);
@@ -29,14 +31,13 @@ function TwoFactorPage() {
                 <CardContent>
                     <Stack component="form" spacing={2} onSubmit={(event) => void verify(event)}>
                         <Typography variant="h4" component="h1">
-                            Two-factor authentication
+                            {t("twoFactor.title")}
                         </Typography>
                         <Typography color="text.secondary">
-                            Enter the six-digit code from your authenticator app, or use a recovery
-                            code if you cannot access it.
+                            {t("twoFactor.description")}
                         </Typography>
                         <TextField
-                            label={backup ? "Recovery code" : "Authenticator code"}
+                            label={backup ? t("twoFactor.recoveryCode") : t("twoFactor.authenticatorCode")}
                             value={code}
                             onChange={(event) => setCode(event.target.value)}
                             autoComplete="one-time-code"
@@ -45,7 +46,7 @@ function TwoFactorPage() {
                         />
                         {error ? <Alert severity="error">{error}</Alert> : null}
                         <Button type="submit" variant="contained" disabled={loading}>
-                            {loading ? "Verifying…" : "Verify"}
+                            {loading ? t("twoFactor.verifying") : t("twoFactor.verify")}
                         </Button>
                         <Button
                             type="button"
@@ -55,7 +56,7 @@ function TwoFactorPage() {
                                 setError("");
                             }}
                         >
-                            {backup ? "Use authenticator code" : "Use recovery code"}
+                            {backup ? t("twoFactor.useAuthenticatorCode") : t("twoFactor.useRecoveryCode")}
                         </Button>
                     </Stack>
                 </CardContent>

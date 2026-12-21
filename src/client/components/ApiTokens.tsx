@@ -6,7 +6,6 @@ import {
     CardContent,
     Checkbox,
     FormControlLabel,
-    FormGroup,
     Dialog,
     DialogActions,
     DialogContent,
@@ -27,6 +26,7 @@ import {
 } from "@mui/material";
 import { useEffect, useState } from "react";
 import { api } from "../lib/api";
+import { useTranslation } from "react-i18next";
 
 type Action = "read" | "write" | "delete";
 type Permissions = Record<string, Action[]>;
@@ -103,6 +103,8 @@ function PermissionEditor({
     value: Permissions;
     onChange: (value: Permissions) => void;
 }) {
+    const { t } = useTranslation(["account", "common"]);
+
     function toggle(resource: string, action: Action, checked: boolean) {
         const next = { ...value };
         const selected = new Set(next[resource] ?? []);
@@ -121,10 +123,10 @@ function PermissionEditor({
             <Table size="small">
                 <TableHead>
                     <TableRow>
-                        <TableCell>Resource</TableCell>
+                        <TableCell>{t("accountPreferences.apiTokenResource")}</TableCell>
                         {actions.map((action) => (
                             <TableCell key={action} align="center">
-                                {action}
+                                {t(`common:apiTokenScopeAction.${action}`)}
                             </TableCell>
                         ))}
                     </TableRow>
@@ -133,7 +135,9 @@ function PermissionEditor({
                     {resources.map((resource) => (
                         <TableRow key={resource}>
                             <TableCell>
-                                {resource === "*" ? "All resources (*)" : resource}
+                                {resource === "*"
+                                    ? t("common:apiTokenResourceType.all")
+                                    : t(`common:apiTokenResourceType.${resource}`)}
                             </TableCell>
                             {actions.map((action) => (
                                 <TableCell key={action} align="center">
@@ -165,24 +169,26 @@ function ExpirySelector({
     onChange: (value: Expiry) => void;
     onCustomChange: (value: string) => void;
 }) {
+    const { t } = useTranslation(["account", "common"]);
+
     return (
         <Stack spacing={2}>
             <TextField
                 select
-                label="Expiration"
+                label={t("accountPreferences.apiTokenExpiration")}
                 value={value}
                 onChange={(event) => onChange(event.target.value as Expiry)}
             >
-                <MenuItem value="never">Never</MenuItem>
-                <MenuItem value="7">7 days</MenuItem>
-                <MenuItem value="30">30 days</MenuItem>
-                <MenuItem value="90">90 days</MenuItem>
-                <MenuItem value="custom">Custom date</MenuItem>
+                <MenuItem value="never">{t("common:apiTokenExpiryType.never")}</MenuItem>
+                <MenuItem value="7">{t("common:apiTokenExpiryType.7days")}</MenuItem>
+                <MenuItem value="30">{t("common:apiTokenExpiryType.30days")}</MenuItem>
+                <MenuItem value="90">{t("common:apiTokenExpiryType.90days")}</MenuItem>
+                <MenuItem value="custom">{t("common:apiTokenExpiryType.custom")}</MenuItem>
             </TextField>
             {value === "custom" && (
                 <TextField
                     type="datetime-local"
-                    label="Expiration date"
+                    label={t("accountPreferences.apiTokenExpirationDate")}
                     value={custom}
                     onChange={(event) => onCustomChange(event.target.value)}
                     slotProps={{ inputLabel: { shrink: true } }}

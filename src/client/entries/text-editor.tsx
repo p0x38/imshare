@@ -9,6 +9,7 @@ import {
     Typography,
 } from "@mui/material";
 import { useEffect, useState } from "react";
+import { useTranslation } from "react-i18next";
 import { createRoot } from "react-dom/client";
 import { App } from "../components/App";
 import { Page } from "../components/Page";
@@ -18,6 +19,7 @@ import { ContentEditor } from "../lib/content-formats/ContentEditor";
 import { normalizeContentFormat } from "../lib/content-formats/formats";
 
 function TextEditor() {
+    const { t } = useTranslation(["editor", "common"]);
     const editing = location.pathname.includes("/edit/");
     const textId = editing ? location.pathname.split("/").filter(Boolean).at(-2) : null;
     const [title, setTitle] = useState("");
@@ -105,36 +107,36 @@ function TextEditor() {
                 />
                 <Stack direction={{ xs: "column", sm: "row" }} spacing={2}>
                     <FormControl fullWidth>
-                        <InputLabel>Status</InputLabel>
+                        <InputLabel>{t("postEditor.status")}</InputLabel>
                         <Select
                             value={status}
-                            label="Status"
+                            label={t("postEditor.status")}
                             onChange={(event) => setStatus(event.target.value)}
                         >
-                            <MenuItem value="draft">Draft</MenuItem>
-                            <MenuItem value="published">Published</MenuItem>
+                            <MenuItem value="draft">{t("postEditor.draft")}</MenuItem>
+                            <MenuItem value="published">{t("postEditor.published")}</MenuItem>
                         </Select>
                     </FormControl>
                     <FormControl fullWidth>
-                        <InputLabel>Visibility</InputLabel>
+                        <InputLabel>{t("postEditor.visibility")}</InputLabel>
                         <Select
                             value={visibility}
-                            label="Visibility"
+                            label={t("postEditor.visibility")}
                             onChange={(event) => setVisibility(event.target.value)}
                         >
-                            <MenuItem value="public">Public</MenuItem>
-                            <MenuItem value="unlisted">Unlisted</MenuItem>
-                            <MenuItem value="private">Private</MenuItem>
+                            <MenuItem value="public">{t("postEditor.public")}</MenuItem>
+                            <MenuItem value="unlisted">{t("postEditor.unlisted")}</MenuItem>
+                            <MenuItem value="private">{t("postEditor.private")}</MenuItem>
                         </Select>
                     </FormControl>
                 </Stack>
-                <Typography variant="h6">Permalink</Typography>
+                <Typography variant="h6">{t("textEditor.permalink")}</Typography>
                 <Stack direction={{ xs: "column", sm: "row" }} spacing={2}>
                     <FormControl fullWidth>
-                        <InputLabel>URL pattern</InputLabel>
+                        <InputLabel>{t("textEditor.urlPattern")}</InputLabel>
                         <Select
                             value={permalinkPattern}
-                            label="URL pattern"
+                            label={t("textEditor.urlPattern")}
                             onChange={(event) =>
                                 setPermalinkPattern(event.target.value as typeof permalinkPattern)
                             }
@@ -146,18 +148,22 @@ function TextEditor() {
                         </Select>
                     </FormControl>
                     <FormControl fullWidth>
-                        <InputLabel>Post ID</InputLabel>
+                        <InputLabel>{t("textEditor.postId")}</InputLabel>
                         <Select
                             value={permalinkIdType}
-                            label="Post ID"
+                            label={t("textEditor.postId")}
                             onChange={(event) =>
                                 setPermalinkIdType(event.target.value as typeof permalinkIdType)
                             }
                         >
-                            <MenuItem value="normalizedTitle">Normalized title</MenuItem>
-                            <MenuItem value="internalId">Internal Post ID</MenuItem>
-                            <MenuItem value="creationDate">Creation date</MenuItem>
-                            <MenuItem value="custom">Custom Post ID</MenuItem>
+                            <MenuItem value="normalizedTitle">
+                                {t("common:permalinkIdType.normalizedTitle")}
+                            </MenuItem>
+                            <MenuItem value="internalId">{t("textEditor.internalPostId")}</MenuItem>
+                            <MenuItem value="creationDate">
+                                {t("common:permalinkIdType.creationDate")}
+                            </MenuItem>
+                            <MenuItem value="custom">{t("textEditor.customPostId")}</MenuItem>
                         </Select>
                     </FormControl>
                 </Stack>

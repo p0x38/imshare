@@ -25,5 +25,121 @@
         "loadingPosts": "投稿を読み込み中"
     },
     "posts": "投稿",
-    "search": "検索"
+    "search": "検索",
+    "apiTokenExpiryType": {
+        "30days": "30 日",
+        "7days": "7 日",
+        "90days": "90 日",
+        "custom": "カスタム日時",
+        "never": "無期限"
+    },
+    "apiTokenResourceType": {
+        "account": "アカウント",
+        "admin": "管理",
+        "all": "すべてのリソース",
+        "categories": "カテゴリ",
+        "comments": "コメント",
+        "emojis": "絵文字",
+        "follows": "フォロー",
+        "me": "自分のデータ",
+        "notifications": "通知",
+        "permalinks": "パーマリンク",
+        "posts": "投稿",
+        "reactions": "リアクション",
+        "recommendations": "あなたへのおすすめ",
+        "search": "検索",
+        "tags": "タグ",
+        "texts": "テキスト",
+        "uploads": "アップロード",
+        "users": "ユーザー"
+    },
+    "apiTokenScopeAction": {
+        "delete": "削除",
+        "read": "読み取り",
+        "write": "書き込み"
+    },
+    "contentFormatType": {
+        "markdown": "マークダウン",
+        "plain": "プレーン",
+        "wikitext": "ウィキテキスト"
+    },
+    "contentWarningType": {
+        "drugs": "ドラッグ",
+        "flashing": "癲癇",
+        "gore": "グロテスク",
+        "none": "なし",
+        "other": "その他の警告",
+        "sexual": "性的",
+        "spoilers": "ネタバレ",
+        "violence": "暴力"
+    },
+    "crawlerAccessMetadata": {
+        "allow": "許可する",
+        "allowAiCrawler": "AIクローラー",
+        "allowCustomCrawler": "カスタムクローラー",
+        "allowImageCrawler": "画像クローラー",
+        "allowSearchEngineIndex": "検索クローラー",
+        "deny": "拒否する",
+        "description": "クローラーのアクセス",
+        "help": "どのクローラがあなたの投稿にアクセスできるのかを管理できます。継承された設定はあなたのアカウントの既定の設定を使用します。",
+        "useAccountDefault": "アカウントの設定を継承"
+    },
+    "permalinkIdType": {
+        "creationDate": "作成日時",
+        "custom": "カスタム",
+        "internalId": "内部ID",
+        "normalizedTitle": "正規化されたタイトル"
+    },
+    "permalinkPatternType": {
+        "posts": "ユーザー",
+        "user": "ポスト"
+    },
+    "postMetadata": {
+        "allowDownloads": "ユーザーがコンテンツをダウンロードできるようにする",
+        "caption": "キャプション",
+        "category": "カテゴリ",
+        "contentFormat": "コンテンツタイプ",
+        "contentWarning": "コンテンツ警告",
+        "contentWarningType": "コンテンツ警告のタイプ",
+        "customPostId": "URL上に表示される、任意のポストID",
+        "customThumbnail": "カスタムサムネイル",
+        "description": "説明",
+        "image": "画像",
+        "isNSFW": "成人向け",
+        "originalCreatedAt": "元々の作成日時",
+        "originalCreator": "コンテンツの作成者元",
+        "permalinkIdType": "パーマリンクのタイプ",
+        "permalinkPattern": "パーマリンクのパターン",
+        "sourceURL": "ソースURL",
+        "status": "状態",
+        "title": "タイトル",
+        "visibility": "公開範囲"
+    },
+    "postMetadataDescription": {
+        "contentWarning": "コンテンツ警告と一緒に表示される、任意のテキスト。",
+        "customThumbnail": "サムネイル用の画像を選択して、1:1のスクエアにトリミングする。",
+        "customThumbnailAlt": "カスタムサムネイルのプレビュー"
+    },
+    "profileMetadata": {
+        "followers": "{{count}} 人のフォロワー",
+        "following": "{{count}} 人をフォロー中",
+        "joinedAt": "参加日時",
+        "posts": "{{count}} 件の投稿"
+    },
+    "profileTabSection": {
+        "about": "概要",
+        "followers": "{{count}} 人のフォロワー",
+        "following": "{{count}} 人をフォロー中",
+        "posts": "{{count}} 件の投稿",
+        "texts": "{{count}} 件のテキスト"
+    },
+    "statusType": {
+        "draft": "ドラフト",
+        "published": "公開済み"
+    },
+    "visibilityType": {
+        "private": "非公開",
+        "public": "公開",
+        "unlisted": "限定公開"
+    }
 }
