@@ -73,7 +73,7 @@
         "@vitest/coverage-v8": "^5.1.0",
         "eslint": "^10.14.0",
         "eslint-plugin-i18next": "^6.1.5",
-        "i18next-cli": "^1.91.0",
+        "i18next-cli": "^1.99.2",
         "nodemon": "^3.1.14",
         "pino-pretty": "^13.2.0",
         "prettier": "^3.9.10",
