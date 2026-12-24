@@ -440,8 +440,8 @@ importers:
         specifier: ^6.1.5
         version: 6.1.5
       i18next-cli:
-        specifier: ^1.91.0
-        version: 1.99.1(@types/node@24.19.5)(@types/react@19.3.4)(react@19.3.1)(typescript@6.0.3)
+        specifier: ^1.99.2
+        version: 1.99.2(@types/node@24.19.5)(@types/react@19.3.4)(react@19.3.1)(typescript@6.0.3)
       node:
         specifier: runtime:24.22.2
         version: runtime:24.22.2
@@ -3589,8 +3589,8 @@ packages:
     resolution: {integrity: sha512-ag87y7cJJ9/3+GxFr8Oy4O5faDsGRGnBGsJj/YjOSsSx/5eadKLYTMPlzuR6obgoCDDm0abAAZitXXQkMOPSpA==}
     engines: {node: '>= 20'}
 
-  i18next-cli@1.99.1:
-    resolution: {integrity: sha512-481Bay/zGxZ4gO7sECkmDBkt83vePycoIL2EkaawyMp58Tzcm271JOAhDHRzTZYpHLU7D04AU3XelSbEkdZ4cA==}
+  i18next-cli@1.99.2:
+    resolution: {integrity: sha512-ZCIVQZAPXgNLdz+bo/JfIIC8tLijToelJxrZPo4EZ7uTvqHT56KkhVHZw9w7ar6EFf7z9nacTjhMABYr1ixsbg==}
     engines: {node: '>=22'}
     hasBin: true
 
@@ -8512,7 +8512,7 @@ snapshots:
       - kerberos
       - supports-color
 
-  i18next-cli@1.99.1(@types/node@24.19.5)(@types/react@19.3.4)(react@19.3.1)(typescript@6.0.3):
+  i18next-cli@1.99.2(@types/node@24.19.5)(@types/react@19.3.4)(react@19.3.1)(typescript@6.0.3):
     dependencies:
       '@croct/json5-parser': 0.2.2
       '@formatjs/icu-messageformat-parser': 3.5.23
