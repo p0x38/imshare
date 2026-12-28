@@ -6,6 +6,7 @@ import {
     parseApiTokenExpiry,
     parsePermissions,
     permissionsAllow,
+    resourceForPath,
     serializePermissions,
     validateTokenName,
     type ApiTokenPermissions,
@@ -94,5 +95,28 @@ describe("API token helpers", () => {
         expect(parsePermissions(JSON.parse('{"__proto__":["read"]}'))).toBeNull();
         expect(parsePermissions(JSON.parse('{"constructor":["read"]}'))).toBeNull();
         expect(parsePermissions(JSON.parse('{"prototype":["read"]}'))).toBeNull();
+    });
+});
+
+describe("API token route permissions", () => {
+    test("maps federation delivery to an explicit resource", () => {
+        expect(resourceForPath("/federation/deliver")).toBe("federation");
+    });
+
+    test("does not implicitly authorize non-API routes", () => {
+        expect(resourceForPath("/some-unmapped-route")).toBe("__unmapped__");
+    });
+
+    test("keeps health endpoints outside resource permissions", () => {
+        expect(resourceForPath("/api/v1/health")).toBeNull();
+    });
+
+    test("requires write permission for federation delivery", () => {
+        const permissions: ApiTokenPermissions = {
+            federation: ["write"],
+        };
+
+        expect(permissionsAllow(permissions, "federation", "write")).toBe(true);
+        expect(permissionsAllow(permissions, "federation", "read")).toBe(false);
     });
 });

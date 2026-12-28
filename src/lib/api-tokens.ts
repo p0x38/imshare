@@ -107,11 +107,16 @@ function actionForMethod(method: string): ApiTokenAction {
     }
 }
 
-function resourceForPath(pathname: string): string | null {
+export function resourceForPath(pathname: string): string | null {
+    if (pathname === "/federation/deliver") return "federation";
+
     if (pathname.startsWith("/api/v1/auth/")) return null;
 
+    // API tokens are restricted to explicitly supported API routes
+    if (!pathname.startsWith("/api/v1/")) return "__unmapped__";
+
     const match = pathname.match(/^\/api\/v1\/([^/]+)/);
-    if (!match) return null;
+    if (!match) return "__unmapped__";
 
     switch (match[1]) {
         case "me":
@@ -155,7 +160,7 @@ function resourceForPath(pathname: string): string | null {
         case "version":
             return null;
         default:
-            return match[1] ?? null;
+            return match[1] ?? "__unmapped__";
     }
 }
 
@@ -243,7 +248,19 @@ export async function authorizeApiTokenRequest(
     }
 
     const resource = resourceForPath(pathname);
-    if (!resource) return true;
+
+    if (resource === "__unmapped__") {
+        await reply.code(403).send({
+            error: {
+                code: "API_TOKEN_ROUTE_NOT_ALLOWED",
+                message: "API tokens cannot this endpoint.",
+            },
+        });
+
+        return false;
+    }
+
+    if (resource === null) return true;
 
     const action = actionForMethod(request.method);
     if (!permissionsAllow(token.permissions, resource, action)) {

@@ -1,4 +1,5 @@
 import { genericOAuth } from "better-auth/plugins";
+import { loadConfigSync } from "./config.js";
 
 interface OpenIdConfig {
     providerId: string;
@@ -39,8 +40,22 @@ export function createOpenIdPlugin() {
     const config = loadOpenIdConfig();
     if (!config) return null;
 
+    const registration = loadConfigSync().auth.registration;
+
+    // OIDC must not create accounts when registration is closed,
+    // invite-only, or awaiting an approval workflow
+    const allowNewUsers =
+        registration?.enabled === true &&
+        registration.public === true &&
+        registration.manualApproval !== true;
+
     return genericOAuth({
-        config: [config],
+        config: [
+            {
+                ...config,
+                disableSignUp: !allowNewUsers,
+            },
+        ],
     });
 }
 

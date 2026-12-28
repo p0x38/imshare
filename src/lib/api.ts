@@ -1,4 +1,3 @@
-// src/lib/api.ts
 import type { FastifyReply, FastifyRequest } from "fastify";
 import { auth, prisma } from "./auth.js";
 import { hasRole, type UserRole } from "./permissions.js";
@@ -21,10 +20,19 @@ export async function getSession(request: FastifyRequest) {
     if (session) {
         const user = await prisma.user.findUnique({
             where: { id: session.user.id },
-            select: { isBanned: true, bannedUntil: true },
+            select: {
+                isBanned: true,
+                bannedUntil: true,
+                registrationStatus: true,
+            },
         });
 
         if (!user) return null;
+
+        if (user.registrationStatus !== "approved") {
+            return null;
+        }
+
         if (user.isBanned && (!user.bannedUntil || user.bannedUntil > new Date())) {
             return null;
         }
@@ -38,6 +46,13 @@ export async function getSession(request: FastifyRequest) {
     const user = await prisma.user.findUnique({
         where: { id: apiToken.userId },
     });
+
+    if (!user) return null;
+
+    if (user.registrationStatus !== "approved") {
+        return null;
+    }
+
     if (!user || (user.isBanned && (!user.bannedUntil || user.bannedUntil > new Date()))) {
         return null;
     }

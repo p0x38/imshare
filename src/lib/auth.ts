@@ -92,6 +92,34 @@ export const auth = betterAuth({
             websiteUrl: { type: "string", required: false },
             githubUrl: { type: "string", required: false },
         },
+
+        validateUserInfo: async ({ user, source }) => {
+            if (!source.oauth || typeof user.email !== "string") return;
+
+            const existingUser = await prisma.user.findUnique({
+                where: {
+                    email: user.email.trim().toLowerCase(),
+                },
+                select: {
+                    registrationStatus: true,
+                },
+            });
+
+            if (existingUser?.registrationStatus === "pending") {
+                return {
+                    error: "registration_pending",
+                    errorDescription:
+                        "Your registration request is waiting for administrator approval.",
+                };
+            }
+
+            if (existingUser?.registrationStatus === "rejected") {
+                return {
+                    error: "registration_rejected",
+                    errorDescription: "Your registration request was rejected.",
+                };
+            }
+        },
     },
     emailAndPassword: {
         enabled: config.auth.emailAndPasswordEnabled !== false,
