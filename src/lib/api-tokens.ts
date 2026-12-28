@@ -253,7 +253,7 @@ export async function authorizeApiTokenRequest(
         await reply.code(403).send({
             error: {
                 code: "API_TOKEN_ROUTE_NOT_ALLOWED",
-                message: "API tokens cannot this endpoint.",
+                message: "API tokens cannot access this endpoint.",
             },
         });
 

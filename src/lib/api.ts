@@ -53,7 +53,7 @@ export async function getSession(request: FastifyRequest) {
         return null;
     }
 
-    if (!user || (user.isBanned && (!user.bannedUntil || user.bannedUntil > new Date()))) {
+    if (user.isBanned && (!user.bannedUntil || user.bannedUntil > new Date())) {
         return null;
     }
 
